@@ -227,6 +227,58 @@ html[data-cursor="on"]:has(dialog[open]) dialog :is(a, button, [role="tab"], [ro
   }
 }
 
+/* ── HUD tags (TagChip.tsx) ────────────────────────────────────────────────
+ * A thin accent outline with the top-left and bottom-right corners cut off. clip-path cuts the
+ * corners (and the border with them); the two diagonals are redrawn as hairline gradients, set
+ * 1px inside the cut so the clip does not shave them. */
+.hud-tag {
+  --cut: 7px;
+  --hud-line: color-mix(in srgb, var(--accent-bright) 65%, transparent);
+  border: 1px solid var(--hud-line);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  background:
+    linear-gradient(135deg, transparent calc(50% - 0.7px), var(--hud-line) calc(50% - 0.7px), var(--hud-line) calc(50% + 0.7px), transparent calc(50% + 0.7px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+    linear-gradient(135deg, transparent calc(50% - 0.7px), var(--hud-line) calc(50% - 0.7px), var(--hud-line) calc(50% + 0.7px), transparent calc(50% + 0.7px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+    color-mix(in srgb, var(--accent) 8%, transparent);
+  overflow: hidden;
+}
+/* the sweep: a slanted band of light crossing the tag */
+.hud-tag::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  translate: -120% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hud-tag::after {
+    animation: hud-sweep 6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+  .hud-tag:nth-child(2)::after {
+    animation-delay: 0.15s;
+  }
+  .hud-tag:nth-child(3)::after {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes hud-sweep {
+  0%,
+  72% {
+    translate: -120% 0;
+  }
+  88%,
+  100% {
+    translate: 120% 0;
+  }
+}
+/* plain tags in a row read as one path: Node.js / Express / Qwen */
+.hud-plain + .hud-plain::before {
+  content: "/";
+  margin-right: 0.45rem;
+  color: color-mix(in srgb, var(--accent-bright) 55%, transparent);
+}
+
 /* Holographic sheen for award/certificate cards (HoloCard.tsx) */
 .holo-sheen {
   background:

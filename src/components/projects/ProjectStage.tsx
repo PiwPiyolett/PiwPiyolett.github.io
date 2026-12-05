@@ -187,10 +187,13 @@ export function ProjectStage({
             </div>
           )}
 
+          {/* categories as HUD tags, then the stack on its own line as one path: Node.js / Express / … */}
           <div className="mt-6 flex flex-wrap gap-1.5">
             {p.tags.map((tag) => (
               <TagChip key={tag}>{t.tags[tag]}</TagChip>
             ))}
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-x-1.5 gap-y-1">
             {p.stack.map((st) => (
               <TagChip key={st} tone="plain">
                 {st}
