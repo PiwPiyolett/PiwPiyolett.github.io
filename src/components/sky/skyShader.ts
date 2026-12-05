@@ -32,8 +32,8 @@ uniform float uScroll;    // CSS px scrolled
 uniform vec2  uMouse;     // -1..1, smoothed
 uniform vec3  uAccent;
 uniform vec4  uMoon;      // x, y, radius (CSS px), visibility
-uniform vec4  uMet[6];    // shooting stars: x0, y0, angle, start time (0 = free slot)
-uniform vec2  uMetB[6];   // speed (px/s), tail length (px)
+uniform vec4  uMet[12];   // shooting stars: x0, y0, angle, start time (0 = free slot)
+uniform vec2  uMetB[12];   // speed (px/s), tail length (px)
 uniform float uHigh;      // 1 on capable devices: more cloud detail
 uniform float uHorizon;   // sea horizon, CSS px from the top (off-screen when the sea is not in view)
 uniform vec4  uRip[12];   // water ripples: x (CSS px), depth below the horizon (CSS px), start time, strength in m (0 = free)
@@ -90,7 +90,7 @@ vec3 skyAt(vec2 px, float t) {
   float yN = px.y / uRes.y;
 
   float space = 1.0 - smoothstep(0.7, 1.25, uDepth);
-  float clouds = smoothstep(0.65, 1.1, uDepth) * (1.0 - 0.45 * smoothstep(1.8, 2.5, uDepth));
+  float clouds = smoothstep(0.45, 1.0, uDepth) * (1.0 - 0.25 * smoothstep(1.8, 2.5, uDepth));
   float night = smoothstep(1.6, 2.3, uDepth);
   float mid = smoothstep(0.5, 1.4, uDepth);
 
@@ -127,7 +127,7 @@ vec3 skyAt(vec2 px, float t) {
   col += st * starAmt;
 
   // ── shooting stars ──────────────────────────────────────────
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 12; i++) {
     vec4 m = uMet[i];
     if (m.w <= 0.0) continue;
     float age = t - m.w;
@@ -176,21 +176,21 @@ vec3 skyAt(vec2 px, float t) {
              + vec2(t * (0.005 + fi * 0.005) + par.x * 0.03 * depthK, uScroll * 0.00042 * depthK + par.y * 0.02 * depthK)
              + fi * 11.3;
       // fbm bunches up around 0.5: stretch it so clouds get real gaps and real bodies
-      float d = clamp((fbm(q, oct) - 0.5) * 2.1 + 0.5, 0.0, 1.0);
+      float d = clamp((fbm(q, oct) - 0.5) * 2.4 + 0.5, 0.0, 1.0);
       // inside the cloud layer they fill the view; under the night sky they settle low
-      float vmask = mix(1.0, smoothstep(0.3 - fi * 0.06, 0.95, yN), night);
-      float cover = mix(0.7, 0.45, clouds);
+      float vmask = mix(1.0, smoothstep(0.12 - fi * 0.06, 0.85, yN), night);
+      float cover = mix(0.6, 0.36, clouds); // lower threshold = more sky covered
       float dens = smoothstep(cover, cover + 0.35, d) * vmask * clouds;
       if (dens < 0.003) continue;
-      float d2 = clamp((fbm(q + toMoon, oct) - 0.5) * 2.1 + 0.5, 0.0, 1.0);
+      float d2 = clamp((fbm(q + toMoon, oct) - 0.5) * 2.4 + 0.5, 0.0, 1.0);
       float lit = clamp((d - d2) * 4.0 + 0.35, 0.0, 1.0); // brighter on the side facing the light
       // kept dim on purpose: body text sits on top of these clouds
-      vec3 dark = vec3(0.06, 0.078, 0.14) + fi * vec3(0.016, 0.02, 0.032);
-      vec3 light = mix(vec3(0.2, 0.24, 0.34), vec3(0.36, 0.42, 0.56), mv);
+      vec3 dark = vec3(0.075, 0.095, 0.165) + fi * vec3(0.018, 0.022, 0.034);
+      vec3 light = mix(vec3(0.25, 0.29, 0.40), vec3(0.40, 0.46, 0.60), mv);
       float topLight = 1.0 - smoothstep(0.0, 1.0, yN) * 0.5; // faint skylight from above
       vec3 cc = mix(dark, light, (0.25 + 0.75 * lit) * topLight);
       cc += vec3(0.55, 0.65, 0.9) * mv * exp(-md / (mr * 3.2)) * 0.45; // silver lining around the moon
-      col = mix(col, cc, dens * (0.62 + 0.14 * fi));
+      col = mix(col, cc, dens * (0.7 + 0.12 * fi));
     }
   }
   return col;

@@ -6,7 +6,7 @@ import { useHue } from "@/lib/hue";
 import { moonAt } from "@/lib/sky";
 import { skyFragment, skyVertex } from "./skyShader";
 
-const METEORS = 6;
+const METEORS = 12; // slots: enough for a shower of 5 plus a few strays and clicks
 const TRAIL_RIPPLES = 8; // left by the moving cursor
 const SPLASHES = 4; // left by clicks (kept apart so a moving cursor cannot overwrite them)
 // clicks on these never launch a shooting star
@@ -148,16 +148,38 @@ export function SkyCanvas() {
     let slot = 0;
     const clock0 = performance.now();
     const now = () => (performance.now() - clock0) / 1000;
-    const launch = (x: number, y: number, angle: number, speed: number, len: number) => {
+    const launch = (x: number, y: number, angle: number, speed: number, len: number, delay = 0) => {
       const i = slot++ % METEORS;
-      met.set([x, y, angle, now()], i * 4);
+      met.set([x, y, angle, now() + delay], i * 4);
       metB.set([speed, len], i * 2);
     };
     const randomMeteor = () => {
       const left = Math.random() < 0.5;
       // falls down and sideways, towards the centre of the screen
       const angle = (left ? 0.18 : Math.PI - 0.18) + (Math.random() * 0.5 + 0.25) * (left ? 1 : -1);
-      launch(w * (left ? 0.05 + Math.random() * 0.5 : 0.45 + Math.random() * 0.5), h * Math.random() * 0.45, angle, 900 + Math.random() * 600, 140 + Math.random() * 180);
+      const x = w * (left ? 0.05 + Math.random() * 0.5 : 0.45 + Math.random() * 0.5);
+      const y = h * Math.random() * 0.45;
+      if (Math.random() > 0.3) {
+        launch(x, y, angle, 900 + Math.random() * 600, 140 + Math.random() * 180);
+        return;
+      }
+      // a shower: 3–5 near-parallel streaks from the same radiant, side by side, a beat apart
+      const n = 3 + Math.floor(Math.random() * 3);
+      const nx = -Math.sin(angle);
+      const ny = Math.cos(angle);
+      const speed = 950 + Math.random() * 400;
+      for (let k = 0; k < n; k++) {
+        const off = (k - (n - 1) / 2) * (35 + Math.random() * 45);
+        const back = Math.random() * 120; // not lined up like soldiers
+        launch(
+          x + nx * off - Math.cos(angle) * back,
+          y + ny * off - Math.sin(angle) * back,
+          angle + (Math.random() - 0.5) * 0.06,
+          speed * (0.9 + Math.random() * 0.2),
+          110 + Math.random() * 150,
+          k * 0.07 + Math.random() * 0.18,
+        );
+      }
     };
     let nextAuto = 2.5;
     const down = { x: 0, y: 0, t: 0 };
@@ -171,7 +193,7 @@ export function SkyCanvas() {
       const target = e.target as Element | null;
       if (target?.closest(INTERACTIVE)) return;
       if (window.getSelection()?.toString()) return; // the user was selecting text
-      // a drag (e.g. rotating the skills constellation) is not a click on the sky
+      // a drag (e.g. selecting or swiping) is not a click on the sky
       if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6 || performance.now() - down.t > 500) return;
       // on the water a click is a splash, not a falling star
       if (e.clientY > horizonNow + 3) {
@@ -210,7 +232,7 @@ export function SkyCanvas() {
       if (!reduced && t > nextAuto) {
         randomMeteor();
         const spaceness = Math.max(0.25, 1 - Math.max(depth - 0.6, 0) * 0.45);
-        nextAuto = t + (2.2 + Math.random() * 4.5) / spaceness;
+        nextAuto = t + (1.5 + Math.random() * 3.3) / spaceness;
       }
 
       const moon = moonAt(depth, w, h);
