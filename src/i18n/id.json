@@ -49,7 +49,7 @@
     "intro": "Hal-hal yang sudah saya bangun, dari tool desktop untuk agen AI sampai aplikasi keselamatan yang bisa meminta bantuan sendiri.",
     "details": "Lihat detail",
     "lab": "Lab",
-    "noMedia": "Tanpa screenshot — kerja lab langsung",
+    "noMedia": "Tanpa screenshot, ini kerja lab langsung",
     "stack": "Teknologi",
     "links": "Tautan",
     "prev": "Gambar sebelumnya",
@@ -66,7 +66,7 @@
     "visit": "Kunjungi website"
   },
   "awards": {
-    "intro": "Lomba, pelatihan, dan kursus — sertifikat bisa dibuka ukuran penuh.",
+    "intro": "Lomba, pelatihan, dan kursus. Sertifikat bisa dibuka ukuran penuh.",
     "all": "Semua",
     "textOnly": "Penghargaan tanpa scan sertifikat",
     "view": "Lihat sertifikat",

@@ -10,7 +10,7 @@ const sans = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Ariqo Banyusila Abrar — AI Engineer · Cyber Security",
+  title: "Ariqo Banyusila Abrar | AI Engineer · Cyber Security",
   description: "Portfolio of Ariqo Banyusila Abrar: AI engineering and cyber security projects, skills and certificates.",
 };
 

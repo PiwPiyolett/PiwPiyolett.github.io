@@ -104,11 +104,12 @@ export const showcase: Record<string, Showcase> = {
     // illustrative lab session (generic commands, no real hosts or data)
     terminal: [
       "$ systemctl status wazuh-manager",
-      "● wazuh-manager.service — active (running)",
+      "● wazuh-manager.service - Wazuh manager",
+      "Active: active (running)",
       "$ tail -f /var/ossec/logs/alerts/alerts.log",
-      "** Alert: Rule 5710 (level 5) — sshd: attempt to login using a non-existent user",
-      "** Alert: Rule 5712 (level 10) — sshd: brute force trying to get access",
-      "** Alert: Rule 31101 (level 5) — web server 400 error code",
+      "** Alert: Rule 5710 (level 5) -> 'sshd: Attempt to login using a non-existent user'",
+      "** Alert: Rule 5712 (level 10) -> 'sshd: brute force trying to get access to the system'",
+      "** Alert: Rule 31101 (level 5) -> 'Web server 400 error code.'",
       "$ /ip firewall filter print count-only",
       "12",
       "$ nmap -sV 10.0.0.0/24 --open",

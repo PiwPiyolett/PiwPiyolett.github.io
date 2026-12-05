@@ -218,7 +218,7 @@ export function ProjectStage({
                 href={github.href}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${p.title} — GitHub`}
+                aria-label={`${p.title} on GitHub`}
                 className="grid size-11 place-items-center rounded-full border border-white/15 text-fg transition hover:border-accent hover:text-accent-bright"
               >
                 <GitHub className="size-5" />
