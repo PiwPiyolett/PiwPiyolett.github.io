@@ -28,9 +28,16 @@
   - **2 (Skills → Journey)**: langit malam, awan turun ke bawah.
   - **3 (Awards → Contact)**: bulan terbit di kanan. Horizon laut muncul tepat di bawah tautan Contact.
   - **Laut realistis** (5 Des 2026, menggantikan ombak titik): ombak di ruang dunia dengan dispersi air dalam dan kamera setinggi 3 m. Air memantulkan seluruh langit (bulan, bintang, awan, bintang jatuh) lewat sinar pantul yang diproyeksikan kembali ke `skyAt()`, ditambah Fresnel dan kilau jalur bulan. Kursor meninggalkan riak, dan klik di air membuat cincin cipratan (bukan bintang jatuh).
+  - **Kehidupan laut** (5 Des 2026): paus dan ikan sesekali melompat dari laut, digambar di shader yang sama (tanpa model 3D).
+    - Empat jenis: paus bungkuk melompat (breach) di jalur bulan, kawanan 3–4 lumba-lumba, 3–5 ikan terbang meluncur rendah, dan paus di kejauhan yang menyembur napas lalu mengangkat ekor untuk menyelam.
+    - Gaya "campuran": badan berupa siluet gelap bertepi cahaya bulan (melingkar penuh bila tepat di depan bulan), ikan terbang keperakan. Cipratan dan tetesan menyala dengan warna aksen (ikut roda hue). Ada kabut semburan, buih di air, riak, dan pantulan di laut.
+    - Jadwal (diperbarui 6 Des 2026): lompatan pertama 2–4 detik setelah laut terlihat (selalu breach), lalu tiap 5–10 detik. Jenis yang sama tidak pernah muncul dua kali berturut-turut, dan dua paus juga tidak (agar tidak berebut jalur bulan).
+    - Ukuran (diperbarui 6 Des 2026, ±2× dari versi pertama): paus dan lumba-lumba didekatkan setengah jarak (breach 30–48 m, semburan 40–65 m, lumba-lumba 9–16 m), sedangkan ikan terbang badannya yang diperbesar 2× pada jarak yang sama (didekatkan, ia akan melesat menyeberangi layar dalam sekejap tepat di atas footer). Di layar 1280×720: paus ±270–330 px, lumba-lumba ±115–230 px, ikan terbang ±40–50 px. Di layar sempit ukurannya dibatasi (paus ≤60% lebar layar, lumba-lumba ≤35%) dan paus selalu utuh di dalam layar. Lumba-lumba dan ikan terbang kini di tengah layar (di bawah horizon tidak ada teks).
+    - Cara kerja: JS (`SkyCanvas`) menentukan posisi awal (meter di atas laut), kecepatan, dan cipratan. Shader menggerakkan dan menggambarnya; tiap hewan berdiri di bidang tegak pada jarak Z dan diuji dari mata (langsung) maupun dari titik air (pantulan).
+    - Performa: JS hanya mengirim slot yang sedang hidup plus pita kolom layar yang bisa terkena, sehingga di luar lompatan biayanya nol. Slot (16 hewan, 32 cipratan) diisi ke yang kosong dulu, jadi kejadian yang tumpang tindih tidak saling memotong; cipratan kecil melepas slotnya begitu buihnya hilang. Tambahan biaya GPU saat ada hewan: median ~0,2 ms, terburuk ~1,4 ms per frame (kawanan lumba-lumba + banyak cipratan; diukur 6 Des 2026 di GPU laptop ini, 1280×720).
   - Bintang jatuh muncul acak (lebih sering di luar angkasa) dan saat klik di area kosong. Klik pada tombol, link, seleksi teks, atau drag tidak memicunya.
   - Parallax mengikuti kursor (mouse saja).
-  - Reduced motion: langit statis, tanpa meteor.
+  - Reduced motion: langit statis, tanpa meteor, tanpa hewan laut.
   - Tanpa WebGL2: fallback gradien dengan bintang CSS.
   - `lib/sky.ts` berisi posisi bulan per depth. Horizon adalah tepi atas blok `Horizon` (`[data-sea-anchor]`).
 - **Aksen default**: merah crimson **`#E0112B`** (hue ≈ 353°).
