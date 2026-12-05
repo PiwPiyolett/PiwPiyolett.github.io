@@ -78,14 +78,19 @@ export function Journey() {
             <li key={item.id} className="group relative pb-16 pl-8 last:pb-0 md:pl-12">
               {/* node: fires when the signal reaches it */}
               <span className="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-line bg-bg transition duration-500 group-data-[lit]:scale-125 group-data-[lit]:border-accent group-data-[lit]:shadow-[0_0_18px_var(--accent-glow)]" />
-              <p className="mb-2 font-mono text-xs tracking-wider text-muted transition-colors duration-500 group-data-[lit]:text-accent-bright md:absolute md:top-1 md:-left-[11rem] md:w-36 md:text-right">
+              <p className="mb-2 font-mono text-xs tracking-wider text-muted transition-colors duration-500 group-data-[lit]:text-accent-bright md:absolute md:top-1 md:-left-[13rem] md:w-44 md:text-right">
                 {l(item.period)}
               </p>
 
               <div className="flex flex-wrap items-start gap-5 opacity-40 transition duration-700 group-data-[lit]:translate-x-0 group-data-[lit]:opacity-100 md:-translate-x-2">
                 {item.logo && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.logo} alt={item.place} className="size-16 object-contain drop-shadow-[0_0_14px_rgb(255_106_1/0.22)]" />
+                  <img
+                    src={item.logo}
+                    alt={item.place}
+                    className="size-16 object-contain"
+                    style={item.logoGlow ? { filter: `drop-shadow(0 0 14px ${item.logoGlow})` } : undefined}
+                  />
                 )}
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-xl font-semibold uppercase">{l(item.title)}</h3>

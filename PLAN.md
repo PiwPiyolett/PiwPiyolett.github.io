@@ -128,6 +128,7 @@ Denyut cahaya berjalan di sepanjang garis "akson" mengikuti scroll dan menyalaka
 - 2022–2023: Ketua Ekstrakurikuler Multimedia
 - 2024–sekarang: SMK Telkom Purwokerto, TJKT fokus Cyber Security
 - Nov 2026–sekarang: **Co-Founder (AI & Software), Enklav Cybernetics**, dengan logo + link ke `enklav-cybernetics.com`
+- Des 2026–Apr 2027: **AI Software Engineer Intern, PT Matoaka Inti Teknologi** (IoT, Malang), dengan logo + link ke `matoaka.tech`
 
 ### 6. Awards & Certificates: *Holo Cards*
 Tumpukan **kartu flip 3D** dengan filter kategori. Penghargaan mendapat sorotan + kilau holografik.

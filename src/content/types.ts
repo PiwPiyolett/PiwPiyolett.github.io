@@ -65,6 +65,8 @@ export type JourneyItem = {
   description: L10n;
   tags: Tag[];
   logo?: string;
+  /** colour of the soft glow around the logo (the brand's own accent) */
+  logoGlow?: string;
   href?: string;
 };
 

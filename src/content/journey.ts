@@ -46,6 +46,21 @@ export const journey: JourneyItem[] = [
     },
     tags: ["ai", "cyber"],
     logo: "/assets/brand/enklav-logo.webp",
+    logoGlow: "rgb(255 106 1 / 0.22)",
     href: "https://enklav-cybernetics.com",
+  },
+  {
+    id: "matoaka",
+    period: { id: "Des 2026 – Apr 2027", en: "Dec 2026 – Apr 2027" },
+    title: { id: "AI Software Engineer Intern", en: "AI Software Engineer Intern" },
+    place: "PT Matoaka Inti Teknologi",
+    description: {
+      id: "Magang di perusahaan IoT di Malang yang merancang perangkat terhubung, membangun server dan AI lab, serta menulis software di baliknya.",
+      en: "Internship at an IoT company in Malang that designs connected devices, deploys servers and AI labs, and writes the software behind them.",
+    },
+    tags: ["ai", "dev"],
+    logo: "/assets/brand/matoaka-logo.webp",
+    logoGlow: "rgb(70 120 220 / 0.3)",
+    href: "https://matoaka.tech",
   },
 ];
