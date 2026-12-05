@@ -85,7 +85,7 @@ export function Journey() {
               <div className="flex flex-wrap items-start gap-5 opacity-40 transition duration-700 group-data-[lit]:translate-x-0 group-data-[lit]:opacity-100 md:-translate-x-2">
                 {item.logo && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.logo} alt={item.place} className="size-16 rounded-2xl border border-line object-contain" />
+                  <img src={item.logo} alt={item.place} className="size-16 object-contain drop-shadow-[0_0_14px_rgb(255_106_1/0.22)]" />
                 )}
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-xl font-semibold uppercase">{l(item.title)}</h3>
