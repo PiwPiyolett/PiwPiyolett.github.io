@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "about": "Tentang",
+    "projects": "Proyek",
+    "skills": "Keahlian",
+    "journey": "Perjalanan",
+    "awards": "Penghargaan",
+    "contact": "Kontak",
+    "menu": "Menu",
+    "close": "Tutup",
+    "home": "Kembali ke atas"
+  },
+  "hero": {
+    "headline": "Membangun AI yang bisa dipercaya, karena ia wajib menunjukkan buktinya.",
+    "sub": "AI Engineer · Cyber Security · SMK Telkom Purwokerto",
+    "scroll": "Scroll untuk menjelajah",
+    "ctaProjects": "Lihat proyek",
+    "ctaContact": "Hubungi saya",
+    "faceAlt": "Potret Ariqo Banyusila Abrar",
+    "eyebrow": "AI Engineer · Cyber Security",
+    "statProjects": "Proyek",
+    "statCerts": "Sertifikat",
+    "statAwards": "Penghargaan"
+  },
+  "about": {
+    "eyebrow": "Dua inti, sama kuat",
+    "aiTitle": "AI Core",
+    "aiBody": "Membangun dengan large language model: agen AI, integrasi MCP, dan asisten yang mengubah ide menjadi software yang berfungsi.",
+    "cyberTitle": "Cyber Core",
+    "cyberBody": "Berpijak pada jaringan dan keamanan: monitoring SIEM, konfigurasi router, Linux, dan dasar-dasar penetration testing.",
+    "projects": "proyek",
+    "certs": "sertifikat",
+    "skills": "keahlian",
+    "factBuilding": "Membangun",
+    "factBase": "Domisili",
+    "factSchool": "Sekolah",
+    "factFocus": "Fokus"
+  },
+  "sections": {
+    "about": "Tentang",
+    "projects": "Proyek",
+    "otherProjects": "Proyek lainnya",
+    "skills": "Keahlian",
+    "journey": "Perjalanan",
+    "awards": "Penghargaan & Sertifikat",
+    "contact": "Kontak"
+  },
+  "projects": {
+    "intro": "Hal-hal yang sudah saya bangun, dari tool desktop untuk agen AI sampai aplikasi keselamatan yang bisa meminta bantuan sendiri.",
+    "details": "Lihat detail",
+    "lab": "Lab",
+    "noMedia": "Tanpa screenshot — kerja lab langsung",
+    "stack": "Teknologi",
+    "links": "Tautan",
+    "prev": "Gambar sebelumnya",
+    "next": "Gambar berikutnya",
+    "close": "Tutup",
+    "imageOf": "Gambar {n} dari {total}",
+    "contributions": "Kontribusi saya"
+  },
+  "skills": {
+    "intro": "Alat yang saya gunakan, dikelompokkan menurut dua inti dan keahlian yang menghubungkannya.",
+    "hint": "Geser untuk memutar · arahkan untuk fokus ke grup"
+  },
+  "journey": {
+    "intro": "Tempat saya belajar, memimpin, dan membangun.",
+    "visit": "Kunjungi website"
+  },
+  "awards": {
+    "intro": "Lomba, pelatihan, dan kursus — sertifikat bisa dibuka ukuran penuh.",
+    "all": "Semua",
+    "textOnly": "Penghargaan tanpa scan sertifikat",
+    "view": "Lihat sertifikat",
+    "front": "Sertifikat",
+    "back": "Modul",
+    "close": "Tutup",
+    "hall": "Hall of Fame",
+    "deck": "Sertifikat & pelatihan",
+    "verified": "VERIFIED",
+    "flip": "Balik"
+  },
+  "contact": {
+    "title": "Mari bangun sesuatu yang berguna.",
+    "body": "Terbuka untuk kolaborasi, lomba, magang, dan diskusi seputar AI dan keamanan.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Unduh CV",
+    "copy": "Salin email",
+    "copied": "Tersalin!"
+  },
+  "footer": {
+    "built": "Dirancang & dibangun oleh Ariqo dengan Next.js dan Three.js.",
+    "rights": "Hak cipta dilindungi."
+  },
+  "tags": {
+    "ai": "AI",
+    "cyber": "Cyber Security",
+    "dev": "Development"
+  },
+  "certCategories": {
+    "award": "Penghargaan",
+    "ai": "AI",
+    "cyber": "Cyber Security",
+    "foundation": "Fondasi"
+  },
+  "hue": {
+    "toggle": "Ganti warna aksen",
+    "label": "Hue warna aksen",
+    "reset": "Kembali ke merah"
+  },
+  "lang": {
+    "label": "Bahasa",
+    "id": "ID",
+    "en": "EN"
+  },
+  "loader": {
+    "label": "Membuka portofolio",
+    "skip": "Lewati intro"
+  },
+  "sound": {
+    "on": "Nyalakan suara",
+    "off": "Matikan suara"
+  }
+}

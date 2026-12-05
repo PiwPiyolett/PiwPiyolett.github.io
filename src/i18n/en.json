@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "journey": "Journey",
+    "awards": "Awards",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Back to top"
+  },
+  "hero": {
+    "headline": "Building AI you can trust, because it has to show its evidence.",
+    "sub": "AI Engineer · Cyber Security · SMK Telkom Purwokerto",
+    "scroll": "Scroll to explore",
+    "ctaProjects": "See projects",
+    "ctaContact": "Get in touch",
+    "faceAlt": "Portrait of Ariqo Banyusila Abrar",
+    "eyebrow": "AI Engineer · Cyber Security",
+    "statProjects": "Projects",
+    "statCerts": "Certificates",
+    "statAwards": "Awards"
+  },
+  "about": {
+    "eyebrow": "Two cores, equal weight",
+    "aiTitle": "AI Core",
+    "aiBody": "Building with large language models: AI agents, MCP integrations and assistants that turn ideas into working software.",
+    "cyberTitle": "Cyber Core",
+    "cyberBody": "Grounded in networks and security: SIEM monitoring, router configuration, Linux and penetration testing fundamentals.",
+    "projects": "projects",
+    "certs": "certificates",
+    "skills": "skills",
+    "factBuilding": "Building",
+    "factBase": "Based in",
+    "factSchool": "School",
+    "factFocus": "Focus"
+  },
+  "sections": {
+    "about": "About",
+    "projects": "Projects",
+    "otherProjects": "Other projects",
+    "skills": "Skills",
+    "journey": "Journey",
+    "awards": "Awards & Certificates",
+    "contact": "Contact"
+  },
+  "projects": {
+    "intro": "Things I have built, from desktop tools for AI agents to a safety app that calls for help on its own.",
+    "details": "View details",
+    "lab": "Lab",
+    "noMedia": "No screenshots — hands-on lab work",
+    "stack": "Stack",
+    "links": "Links",
+    "prev": "Previous image",
+    "next": "Next image",
+    "close": "Close",
+    "imageOf": "Image {n} of {total}",
+    "contributions": "My contributions"
+  },
+  "skills": {
+    "intro": "The tools I reach for, grouped by the two cores and the craft that connects them.",
+    "hint": "Drag to rotate · hover to focus a group"
+  },
+  "journey": {
+    "intro": "Where I have learned, led and built.",
+    "visit": "Visit website"
+  },
+  "awards": {
+    "intro": "Competitions, training and courses — certificates open full size.",
+    "all": "All",
+    "textOnly": "Award without certificate scan",
+    "view": "View certificate",
+    "front": "Certificate",
+    "back": "Modules",
+    "close": "Close",
+    "hall": "Hall of Fame",
+    "deck": "Certificates & training",
+    "verified": "VERIFIED",
+    "flip": "Flip"
+  },
+  "contact": {
+    "title": "Let's build something useful.",
+    "body": "Open to collaborations, competitions, internships and conversations about AI and security.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Download CV",
+    "copy": "Copy email",
+    "copied": "Copied!"
+  },
+  "footer": {
+    "built": "Designed & built by Ariqo with Next.js and Three.js.",
+    "rights": "All rights reserved."
+  },
+  "tags": {
+    "ai": "AI",
+    "cyber": "Cyber Security",
+    "dev": "Development"
+  },
+  "certCategories": {
+    "award": "Awards",
+    "ai": "AI",
+    "cyber": "Cyber Security",
+    "foundation": "Foundations"
+  },
+  "hue": {
+    "toggle": "Change accent colour",
+    "label": "Accent hue",
+    "reset": "Reset to crimson"
+  },
+  "lang": {
+    "label": "Language",
+    "id": "ID",
+    "en": "EN"
+  },
+  "loader": {
+    "label": "Opening the portfolio",
+    "skip": "Skip intro"
+  },
+  "sound": {
+    "on": "Turn sound on",
+    "off": "Turn sound off"
+  }
+}

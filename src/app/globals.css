@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Everything accent-coloured derives from ONE number: --hue.
+ * The hue wheel only changes --hue; every token below recomputes automatically.
+ * Default #E0112B = hsl(352.5 86% 47%).
+ */
+:root {
+  --hue: 352;
+
+  --accent: hsl(var(--hue) 86% 47%);
+  --accent-bright: hsl(var(--hue) 95% 62%);
+  --accent-deep: hsl(var(--hue) 82% 28%);
+  --accent-glow: hsl(var(--hue) 100% 55% / 0.45);
+
+  --bg: #000000;
+  --bg-raised: #07070a;
+  --fg: #ededf0;
+  --fg-muted: #8a8a96;
+  --line: rgb(255 255 255 / 0.08);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-glow: var(--accent-glow);
+
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+/* Native smooth anchor scrolling as a fallback; Lenis turns it off while it is active. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor (only switched on for fine pointers, see Cursor.tsx) */
+html[data-cursor="on"] .cursor-layer {
+  display: block;
+}
+html[data-cursor="on"],
+html[data-cursor="on"] * {
+  cursor: none !important;
+}
+/*
+ * Modals opened with showModal() live in the browser's top layer, ABOVE any z-index, so the
+ * custom cursor would sit underneath and vanish. While a dialog is open: hide the custom
+ * cursor and bring the native one back (pointer on interactive elements).
+ */
+html[data-cursor="on"]:has(dialog[open]) .cursor-layer {
+  display: none;
+}
+html[data-cursor="on"]:has(dialog[open]),
+html[data-cursor="on"]:has(dialog[open]) * {
+  cursor: auto !important;
+}
+html[data-cursor="on"]:has(dialog[open]) dialog :is(a, button, [role="tab"], [role="button"]) {
+  cursor: pointer !important;
+}
+
+/* Scroll reveal (ScrollReveal.tsx). Elements are only hidden when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate] {
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s),
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s),
+      filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+  }
+  [data-animate]:not([data-inview]) {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+  /* left the screen at the top → scrolling back up brings it down from above */
+  [data-animate][data-from="above"]:not([data-inview]) {
+    transform: translateY(-32px);
+  }
+}
+
+/* Signal pulses travelling along a line (Journey axon, About bridge) */
+@keyframes signal-travel {
+  from {
+    background-position: 0 -200%;
+  }
+  to {
+    background-position: 0 200%;
+  }
+}
+@keyframes signal-travel-x {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes hub-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.6, 2.2);
+    opacity: 0;
+  }
+}
+.constellation[data-hover] circle {
+  transition: opacity 0.3s;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Constellation: hovering a node focuses its group */
+.constellation[data-hover] [data-group] > span {
+  transition: opacity 0.3s;
+}
+.constellation[data-hover="ai"] div[data-group]:not([data-group="ai"]) > span,
+.constellation[data-hover="cyber"] div[data-group]:not([data-group="cyber"]) > span,
+.constellation[data-hover="dev"] div[data-group]:not([data-group="dev"]) > span,
+.constellation[data-hover="soft"] div[data-group]:not([data-group="soft"]) > span {
+  opacity: 0.18;
+}
+.constellation[data-hover] line {
+  transition: opacity 0.3s;
+  opacity: 0.25;
+}
+.constellation[data-hover="ai"] line[data-group="ai"],
+.constellation[data-hover="cyber"] line[data-group="cyber"],
+.constellation[data-hover="dev"] line[data-group="dev"],
+.constellation[data-hover="soft"] line[data-group="soft"] {
+  opacity: 1;
+}
+
+/* Holographic sheen for award/certificate cards (HoloCard.tsx) */
+.holo-sheen {
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.28), transparent 42%),
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      hsl(var(--hue) 95% 65% / 0.4) 38%,
+      hsl(calc(var(--hue) + 50) 95% 70% / 0.3) 50%,
+      hsl(calc(var(--hue) - 50) 95% 65% / 0.35) 62%,
+      transparent 80%
+    );
+  background-size:
+    100% 100%,
+    250% 250%;
+  background-position:
+    0 0,
+    var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.holo:hover .holo-sheen {
+  opacity: 0.8;
+}
+.holo-strong .holo-sheen {
+  opacity: 0.35;
+}
+.holo-strong:hover .holo-sheen {
+  opacity: 1;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 14px;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+/* Ambient backdrop (Ambient.tsx) */
+.ambient-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(5) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes bloom-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18vw, 12vh) scale(1.15); }
+}
+@keyframes bloom-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-22vw, -10vh) scale(0.9); }
+}
+@keyframes bloom-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12vw, -16vh) scale(1.2); }
+}
+
+/* Project stage */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+@keyframes callout-float {
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * Intro reveal. <html data-phase> is set by the boot script ("loading") and then by the
+ * engine store ("morph" → "ready"). Elements marked data-reveal stay hidden until "ready",
+ * then ease in; --reveal-delay staggers them.
+ */
+html[data-phase="loading"],
+html[data-phase="morph"] {
+  overflow: hidden;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0s);
+}
+
+html[data-phase="loading"] [data-reveal],
+html[data-phase="morph"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+/* ── Awards: liquid rank marks, rising motes, dealt-card stamps ── */
+@keyframes wave-x {
+  to {
+    transform: translateX(-120px); /* one wave period, see LiquidMark */
+  }
+}
+@keyframes mote-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-9rem) scale(1);
+  }
+}
+.stamp {
+  opacity: 0;
+  transform: rotate(-12deg) scale(2.4);
+  /* a dark ink pad keeps it legible on the (mostly white) certificate scans */
+  box-shadow: inset 0 0 0 1px var(--accent-glow), 0 0 18px var(--accent-glow);
+  background: rgb(8 8 8 / 0.8);
+  backdrop-filter: blur(2px);
+}
+[data-landed] .stamp {
+  animation: stamp-slam 0.26s cubic-bezier(0.55, 0, 0.8, 0.2) 0.45s forwards;
+}
+[data-landed] .deal-body {
+  animation: stamp-shake 0.3s ease-out 0.66s;
+}
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(2.4);
+  }
+  75% {
+    opacity: 0.95;
+    transform: rotate(-12deg) scale(0.94);
+  }
+  100% {
+    opacity: 0.9;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+@keyframes stamp-shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20% {
+    translate: -2px 1px;
+  }
+  45% {
+    translate: 2px -1px;
+  }
+  70% {
+    translate: -1px 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-landed] .stamp {
+    animation: none;
+    opacity: 0.9;
+    transform: rotate(-12deg);
+  }
+  [data-landed] .deal-body {
+    animation: none;
+  }
+}

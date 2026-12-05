@@ -1,0 +1,35 @@
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
+import Script from "next/script";
+import { bootScript } from "@/lib/boot-script";
+import { Providers } from "@/components/Providers";
+import "./globals.css";
+
+const display = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" });
+const sans = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+
+export const metadata: Metadata = {
+  title: "Ariqo Banyusila Abrar — AI Engineer · Cyber Security",
+  description: "Portfolio of Ariqo Banyusila Abrar: AI engineering and cyber security projects, skills and certificates.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    // lang + --hue are rewritten by bootScript before hydration, hence suppressHydrationWarning.
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="min-h-dvh bg-bg text-fg">
+        {/* beforeInteractive: Next injects this into <head> and runs it before hydration */}
+        <Script id="boot" strategy="beforeInteractive">
+          {bootScript}
+        </Script>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
