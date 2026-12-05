@@ -109,12 +109,18 @@ Layar hitam → "Build." → "Everything." → "You Want." (ditahan lebih lama) 
 
 Tidak ditampilkan: `PAS-Project-2026` (dilewati), `hub` (fork privat), repo profil.
 
-### 4. Skills: *Constellation*
-Konstelasi 3D yang bisa di-drag/diputar. Skill terkait tersambung garis sinyal. Dikelompokkan:
+### 4. Skills: *Icon Rows* *(diganti 5 Des 2026, sebelumnya Constellation 3D lalu Star Chart)*
+Satu baris per grup: nama grup di kiri, garis pemisah vertikal, lalu semua skill sebagai ikon dengan
+namanya di bawah. Semua terlihat tanpa klik. Ikon merek dari Simple Icons (CC0) dengan warna asli;
+warna yang kontrasnya < 3:1 di langit gelap otomatis putih. OpenAI = path Simple Icons lama (≤ v11),
+Wazuh = glyph "W" + titik biru dari SVG resmi wazuh.com, skill non-produk = ikon Lucide. Gerak: garis
+pemisah tergambar, ikon naik dari blur berurutan (diulang tiap kali dicapai), kilau menyapu ikon
+berkala, hover mengangkat ikon dan menyalakan warna mereknya. Reduced motion: semua tampil diam.
+Kode: `SkillRows.tsx`, `content/skillIcons.tsx`. Dikelompokkan:
 - **AI & LLM**: AI agent, MCP, prompt engineering, Claude / Gemini / OpenAI API, Claude Code / Codex / Cursor
 - **Development**: TypeScript, React / React Native, Node.js, Electron, Tauri, Firebase, Supabase, SQLite, Git
-- **Security & Network**: cybersecurity, MikroTik, Linux, Wazuh (SIEM)
-- **Soft skills**: kepemimpinan & mengajar, problem solving
+- **Security & Network**: cybersecurity, MikroTik, Linux, Wazuh (SIEM), dasar penetration testing
+- **Soft skills**: kepemimpinan & mengajar, teamwork, problem solving, learning by building
 
 ### 5. Journey: *Axon Timeline*
 Denyut cahaya berjalan di sepanjang garis "akson" mengikuti scroll dan menyalakan tiap peristiwa:

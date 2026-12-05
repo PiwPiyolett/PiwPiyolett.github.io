@@ -120,44 +120,111 @@ html[data-cursor="on"]:has(dialog[open]) dialog :is(a, button, [role="tab"], [ro
     background-position: 200% 0;
   }
 }
-@keyframes hub-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.6, 2.2);
-    opacity: 0;
-  }
+/* ── Skills rows (SkillRows.tsx) ───────────────────────────────────────────
+ * Off: divider undrawn, title and icons hidden. [data-on] (set while the row is in view) plays it
+ * in, each icon after its own --d. Leaving resets instantly, so it replays next time. */
+.skillrow .sr-divider-h {
+  transform: scaleX(0);
+  transform-origin: left;
 }
-.constellation[data-hover] circle {
-  transition: opacity 0.3s;
+.skillrow .sr-divider-v {
+  transform: scaleY(0);
+  transform-origin: top;
 }
-@keyframes dash {
-  to {
-    stroke-dashoffset: -20;
-  }
+.skillrow .sr-title {
+  opacity: 0;
+  transform: translateX(-14px);
+  filter: blur(6px);
 }
-
-/* Constellation: hovering a node focuses its group */
-.constellation[data-hover] [data-group] > span {
-  transition: opacity 0.3s;
+.skillrow .sr-item {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(8px);
 }
-.constellation[data-hover="ai"] div[data-group]:not([data-group="ai"]) > span,
-.constellation[data-hover="cyber"] div[data-group]:not([data-group="cyber"]) > span,
-.constellation[data-hover="dev"] div[data-group]:not([data-group="dev"]) > span,
-.constellation[data-hover="soft"] div[data-group]:not([data-group="soft"]) > span {
-  opacity: 0.18;
+.skillrow .sr-icon {
+  scale: 0.6;
+  /* a faint halo in the brand colour; --glow grows on hover and during the sweep */
+  --glow: 0.22;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c) calc(var(--glow) * 100%), transparent));
+  transition:
+    translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    --glow 0.35s ease;
 }
-.constellation[data-hover] line {
-  transition: opacity 0.3s;
-  opacity: 0.25;
+@property --glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.22;
 }
-.constellation[data-hover="ai"] line[data-group="ai"],
-.constellation[data-hover="cyber"] line[data-group="cyber"],
-.constellation[data-hover="dev"] line[data-group="dev"],
-.constellation[data-hover="soft"] line[data-group="soft"] {
+.skillrow[data-on] .sr-divider-h,
+.skillrow[data-on] .sr-divider-v {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.05s;
+}
+.skillrow[data-on] .sr-title {
   opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.6s ease 0.1s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s,
+    filter 0.6s ease 0.1s;
+}
+.skillrow[data-on] .sr-item {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.5s ease var(--d),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d),
+    filter 0.6s ease var(--d);
+}
+.skillrow[data-on] .sr-icon {
+  scale: 1;
+  transition:
+    translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d),
+    --glow 0.35s ease;
+}
+/* hover: the icon lifts and lights up in its own colour */
+.skillrow .sr-item:hover .sr-icon {
+  translate: 0 -5px;
+  scale: 1.14;
+  --glow: 0.85;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* while on screen, a soft light sweeps across the icons, left to right, every few seconds */
+  .skillrow[data-on] .sr-item:not(:hover) .sr-icon {
+    animation: sr-sweep 7s ease-in-out calc(1.4s + var(--sweep)) infinite;
+  }
+}
+@keyframes sr-sweep {
+  0%,
+  12%,
+  100% {
+    --glow: 0.22;
+  }
+  6% {
+    --glow: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* everything shown at once and still */
+  .skillrow * {
+    transition: none !important;
+  }
+  .skillrow .sr-divider-h,
+  .skillrow .sr-divider-v,
+  .skillrow .sr-title,
+  .skillrow .sr-item {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .skillrow .sr-icon {
+    scale: 1;
+  }
 }
 
 /* Holographic sheen for award/certificate cards (HoloCard.tsx) */
