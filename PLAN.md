@@ -1,6 +1,6 @@
 # Rencana Website Portofolio: Ariqo Banyusila Abrar
 
-> Status: **M1–M6 selesai** (2 Des 2026), berjalan lokal. Belum di-commit, belum di-deploy.
+> Status: **M1–M6 selesai** (2 Des 2026). **Live** sejak 5 Des 2026 di https://piwpiyolett.github.io (GitHub Pages, lihat §12).
 > Dibuat: 2 Desember 2026, hasil 5 ronde wawancara.
 
 ---
@@ -15,7 +15,7 @@
 | Identitas | **AI dan Cyber Security setara**, tidak ada narasi "perjalanan dari A ke B" |
 | Format | Satu halaman, scroll panjang, efek **berbeda dan unik di tiap bagian** |
 | Bahasa | ID / EN, otomatis mengikuti browser, bisa diganti manual (diingat) |
-| Target awal | Berjalan **lokal**, nanti deploy ke **Vercel** |
+| Hosting | **GitHub Pages** (gratis), situs statis di https://piwpiyolett.github.io *(5 Des 2026, menggantikan rencana Vercel)* |
 
 ---
 
@@ -58,7 +58,7 @@ Setiap animasi masuk diputar **setiap kali** elemennya didatangi, baik saat scro
 
 | Teknologi | Alasan |
 |---|---|
-| **Next.js** (React, TypeScript) | Deploy ke Vercel tinggal hubungkan repo; nanti bisa ditambah API route untuk chatbot tanpa server terpisah |
+| **Next.js** (React, TypeScript) | Dibangun sebagai static export (`output: "export"`) untuk GitHub Pages. Konsekuensinya tidak ada API route atau server, jadi chatbot nanti butuh backend terpisah |
 | **React Three Fiber + Three.js** | 3D dan sistem partikel di dalam React |
 | **Custom GLSL shaders** | Partikel ribuan titik, distorsi "cairan", efek holografik |
 | **GSAP + ScrollTrigger** | Animasi yang dikendalikan scroll (pin, scrub, timeline) |
@@ -199,7 +199,7 @@ Menambah proyek atau sertifikat cukup dengan menambah satu entri data; efek 3D o
 ## 8. Ditunda (bukan bagian versi pertama)
 - Chatbot "Tanya AI-nya Ariqo"
 - Terminal easter egg
-- Deploy ke Vercel & domain sendiri
+- Domain sendiri (situs sudah live di GitHub Pages, lihat §12)
 - Blog
 
 ---
@@ -213,7 +213,7 @@ Menambah proyek atau sertifikat cukup dengan menambah satu entri data; efek 3D o
 | **M3. Mesin partikel** | Intro → hero wajah ASCII | "Wow moment" pertama |
 | **M4. Efek per bagian** | Dual Core, Projects, Constellation, Axon, Holo Cards, Contact | Pengalaman penuh |
 | **M5. Polish** | Suara, transisi, mode adaptif, reduced motion | Halus di berbagai perangkat |
-| **M6. Uji lokal** | Cek di browser (desktop + ukuran HP), perbaikan | Siap dibawa ke Vercel |
+| **M6. Uji lokal** | Cek di browser (desktop + ukuran HP), perbaikan | Live di GitHub Pages (5 Des 2026) |
 
 Setiap akhir tahap, hasilnya ditunjukkan dulu untuk kamu periksa sebelum lanjut.
 
@@ -227,3 +227,28 @@ Setiap akhir tahap, hasilnya ditunjukkan dulu untuk kamu periksa sebelum lanjut.
 ## 11. Masih Terbuka
 - Teks final kalimat hero.
 - (Opsional) Logo Enklav versi SVG/PNG transparan.
+
+---
+
+## 12. Deploy *(5 Des 2026)*
+
+| Aspek | Keputusan |
+|---|---|
+| Alamat | https://piwpiyolett.github.io |
+| Repo | `PiwPiyolett/PiwPiyolett.github.io`, **publik** (syarat GitHub Pages gratis). Tidak ada nomor HP, PDF, atau isi `_source/` dan `_work/` di git. |
+| Build | `next.config.ts`: `output: "export"` + `images.unoptimized`, hasilnya folder `out/`. |
+| Deploy | `.github/workflows/deploy.yml`: setiap push ke `main` menjalankan `npm ci`, `typecheck`, `build`, lalu menerbitkan `out/`. Kalau typecheck gagal, versi lama tetap tayang. |
+
+Cara update: commit lalu `git push`. Situs berubah sekitar 1 sampai 2 menit kemudian (progres di tab *Actions*).
+
+**Batasan yang perlu diingat**
+- Nama repo `<username>.github.io` membuat situs tampil di root domain, jadi path `/assets/...` di `content/*.ts` tetap jalan tanpa `basePath`. Kalau pindah ke repo dengan nama lain, path itu harus diberi awalan.
+- GitHub Pages tidak bisa mengatur HTTP header sendiri. Security header (CSP dan lainnya) hanya bisa lewat `<meta>`. HSTS sudah otomatis dari GitHub.
+- Tidak ada server: API route, `next/image` optimizer, dan rendering per request tidak tersedia.
+
+**Favicon & preview link**
+- `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `opengraph-image.jpg` (+ `.alt.txt`) dibuat oleh `scripts/make_meta_images.py`, dijalankan setelah `npm run build` karena membaca font dari `.next/static/media`. Next menulis tag `<head>` sendiri berdasarkan nama file.
+- Favicon: huruf "A" putih + titik crimson `#E0112B` di atas hitam, meniru logo "ARIQO." di navbar.
+- Preview link 1200×630: langit malam, nama (Unbounded Bold), tagline, URL, dan wajah ASCII dari angka (algoritma sama dengan `faceSampler.ts`). Foto asli sengaja tidak dipakai.
+- `layout.tsx` berisi `metadataBase`, `canonical`, Open Graph (`en_US` + alternatif `id_ID`), dan kartu Twitter `summary_large_image`.
+- **WhatsApp mengabaikan gambar preview di atas ±300 KB**, jadi gambarnya JPEG (±130 KB), bukan PNG (317 KB). WhatsApp juga menyimpan preview yang gagal di cache per link: tunggu kartu preview muncul di kolom ketik sebelum mengirim, dan untuk mengetes ulang pakai link baru seperti `?v=5`.
