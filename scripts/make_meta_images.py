@@ -9,7 +9,7 @@ Outputs (all committed, so CI never runs this):
     src/app/icon.svg            favicon for modern browsers
     src/app/favicon.ico         16/32/48 px fallback
     src/app/apple-icon.png      180 px, iOS home screen
-    src/app/opengraph-image.png 1200x630 link preview
+    src/app/opengraph-image.jpg 1200x630 link preview (keep it well under 300 KB for WhatsApp)
 
 Requires: pillow, numpy
 """
@@ -261,8 +261,9 @@ def main() -> None:
         append_images=[icon_png(16, rounded=True), icon_png(32, rounded=True)],
     )
     icon_png(180, rounded=False).save(APP / "apple-icon.png", optimize=True)
-    og_image().save(APP / "opengraph-image.png", optimize=True)
-    for name in ("icon.svg", "favicon.ico", "apple-icon.png", "opengraph-image.png"):
+    # JPEG, not PNG: WhatsApp silently drops preview images over ~300 KB (the PNG was 317 KB)
+    og_image().save(APP / "opengraph-image.jpg", quality=86, optimize=True, progressive=True, subsampling=0)
+    for name in ("icon.svg", "favicon.ico", "apple-icon.png", "opengraph-image.jpg"):
         p = APP / name
         print(f"  {p.relative_to(ROOT)}  {p.stat().st_size / 1024:.1f} KB")
 
