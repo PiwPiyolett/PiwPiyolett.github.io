@@ -7,7 +7,7 @@ import { useEngine } from "@/lib/engine";
 import { SectionHeader } from "../ui/SectionHeader";
 import { ParticleTitle } from "../ParticleTitle";
 import { Magnetic } from "../fx/Magnetic";
-import { ArrowUpRight, Copy, Download, GitHub, LinkedIn, Mail } from "../ui/icons";
+import { ArrowUpRight, Copy, Download, GitHub, Instagram, LinkedIn, Mail } from "../ui/icons";
 
 export function Contact() {
   const t = useT();
@@ -25,6 +25,7 @@ export function Contact() {
   const socials = [
     { href: site.contact.linkedin, label: t.contact.linkedin, Icon: LinkedIn },
     { href: site.contact.github, label: t.contact.github, Icon: GitHub },
+    { href: site.contact.instagram, label: t.contact.instagram, Icon: Instagram },
   ];
 
   return (

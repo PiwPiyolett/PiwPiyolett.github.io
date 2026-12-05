@@ -11,6 +11,7 @@ export const site = {
     email: "abanyusila@gmail.com",
     linkedin: "https://www.linkedin.com/in/ariqobanyusilaabrar",
     github: "https://github.com/PiwPiyolett",
+    instagram: "https://www.instagram.com/banyusilaabrar_/",
   },
   /** Set once a public CV version is ready (see PLAN.md, open items). */
   cv: null as string | null,
